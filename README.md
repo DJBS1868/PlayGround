@@ -17,3 +17,39 @@
 - 🌍 [Create with OMGithub](https://go.ondev.store/).
 - 🧬 [Explore the remix source](https://github.com/DJBS1868/PlayGround).
 <!-- omgithub:readme:end -->
+
+## 🌾 Harvest Valley
+
+A single-page 3D farming sim built with Three.js and Vite. Plow, seed, fertilize,
+and harvest four fields, then sell grain at the elevator to grow the farm.
+
+### Play locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open the printed URL, choose **Start farming**, and use:
+
+| Input | Action |
+| --- | --- |
+| `W` / `S` | Throttle / reverse |
+| `A` / `D` | Steer |
+| `Space` | Brake |
+| `1`–`4` | Plow, seed, spread fertilizer, harvest |
+| `E` | Interact (sell, refuel, restock, sleep, buy land) |
+| Mouse drag / wheel | Orbit / zoom camera |
+| `Esc` | Pause |
+
+Touch controls and responsive portrait/landscape layouts are included for phones
+and tablets. Rest at the farmhouse to skip to 6:00 AM; crops keep growing
+overnight.
+
+### Build
+
+```bash
+npm run build
+```
+
+The static output is written to `dist/`. `npm run preview` serves it locally.
