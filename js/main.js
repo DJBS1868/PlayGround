@@ -267,7 +267,7 @@ function promotePendingFind() {
   return true;
 }
 
-function newFind(artifactId, siteId) {
+function newFind(artifactId, siteId, haulIndex = 1, haulTotal = 1) {
   return {
     artifactId,
     siteId,
@@ -275,6 +275,8 @@ function newFind(artifactId, siteId) {
     dirt: 1,
     salt: 1,
     polish: 0,
+    haulIndex,
+    haulTotal,
     foundAt: Date.now()
   };
 }
@@ -399,6 +401,8 @@ function startDig(site) {
     ? 'dinar'
     : site.artifacts[Math.floor(Math.random() * site.artifacts.length)];
   const artifact = artifactFor(artifactId);
+  // Roll the trench yield up front so the signal can report the cluster size.
+  const haulSize = 1 + Math.floor(Math.random() * 5);
 
   $('#digSiteLabel').textContent = siteIndexLabel(site);
   $('#digSiteName').textContent = site.name;
@@ -431,14 +435,18 @@ function startDig(site) {
           $('#digSignal').textContent = `Signal ${signal}%`;
           $('#liftBtn').disabled = !found;
           if (found) {
-            $('#digNote').textContent = 'Cluster detected — lift the haul before the wind shifts';
-            $('#liftBtn span').textContent = 'Lift the haul';
+            $('#digNote').textContent = haulSize > 1
+              ? `Cluster of ${haulSize} detected — lift the haul before the wind shifts`
+              : 'Artifact exposed — lift it before the wind shifts';
+            $('#liftBtn span').textContent = haulSize > 1 ? 'Lift the haul' : 'Lift the find';
           } else if (pct > 28) {
             $('#digNote').textContent = 'Keep sweeping — the signal is getting stronger';
           }
         },
         onFound: () => {
-          toast(`${artifact.shortName} exposed · lift the haul`, 2400);
+          toast(haulSize > 1
+            ? `Cluster of ${haulSize} relics exposed · lift the haul`
+            : `${artifact.shortName} exposed · lift the find`, 2400);
           $('#digStage').classList.add('is-found');
         },
         onLift: () => {
@@ -451,13 +459,16 @@ function startDig(site) {
             audio.coin();
             updateWallet(true);
           }
-          // A trench can yield a small cluster: 1 to 5 relics per lift.
-          const haulSize = 1 + Math.floor(Math.random() * 5);
           const extras = [];
           for (let i = 1; i < haulSize; i++) {
-            extras.push(newFind(site.artifacts[Math.floor(Math.random() * site.artifacts.length)], site.id));
+            extras.push(newFind(
+              site.artifacts[Math.floor(Math.random() * site.artifacts.length)],
+              site.id,
+              i + 1,
+              haulSize
+            ));
           }
-          state.currentRelic = newFind(artifactId, site.id);
+          state.currentRelic = newFind(artifactId, site.id, 1, haulSize);
           state.currentRelic.bonus = bonus;
           state.pendingFinds = extras;
           save();
@@ -503,6 +514,11 @@ function startClean() {
   const artifact = artifactFor(state.currentRelic.artifactId);
   const site = SITES.find(s => s.id === state.currentRelic.siteId) || SITES[0];
 
+  const haulIndex = state.currentRelic.haulIndex || 1;
+  const haulTotal = state.currentRelic.haulTotal || 1;
+  $('#cleanFindIndex').textContent = haulTotal > 1
+    ? `Find ${String(haulIndex).padStart(2, '0')} / ${String(haulTotal).padStart(2, '0')}`
+    : 'Find 01';
   $('#cleanRelicLabel').textContent = 'Unidentified find';
   $('#cleanFragility').textContent = artifact.fragility >= 3 ? 'Fragile' : 'Stable';
   $('#cleanGrade').textContent = 'Field condition';
