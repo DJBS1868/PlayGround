@@ -617,10 +617,6 @@ function updateGame(dt) {
     state.day += 1
     toast(`Day ${state.day} begins. The valley is still yours.`, 'info', 3000)
   }
-  if (prevHour < 12 && state.hour >= 12 && state.day === 12) {
-    // no-op, kept for future events
-  }
-
   // Weather
   const w = state.weather
   w.timer -= dt
@@ -1223,8 +1219,9 @@ window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight
   camera.fov = isNarrow() ? 62 : 54
   camera.updateProjectionMatrix()
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5) * adaptiveScale)
   renderer.setSize(window.innerWidth, window.innerHeight)
+  shadowMapDirty = true
 })
 
 // ---------------------------------------------------------------------------
@@ -1237,10 +1234,18 @@ let firstFrame = true
 let introElapsed = 0
 
 function animate() {
+  const frameNow = performance.now()
+  applyAdaptiveResolution(frameNow)
   timer.update()
   const dt = Math.min(timer.getDelta(), 0.05)
   elapsed += dt
   world.elapsed = elapsed
+
+  if (adaptiveScale < 1) {
+    adaptiveAcc += dt
+  } else {
+    adaptiveAcc = 0
+  }
 
   if (!state.started) {
     introElapsed += dt
@@ -1270,6 +1275,18 @@ function animate() {
     drawMinimapIfNeeded(dt)
   }
 
+  if (adaptiveScale < 1) {
+    if (adaptiveAcc >= 0.25 || shadowMapDirty) {
+      renderer.shadowMap.autoUpdate = true
+      adaptiveAcc = 0
+      shadowMapDirty = false
+    } else {
+      renderer.shadowMap.autoUpdate = false
+    }
+  } else {
+    renderer.shadowMap.autoUpdate = true
+  }
+
   renderer.render(scene, camera)
   if (firstFrame) {
     firstFrame = false
@@ -1278,6 +1295,39 @@ function animate() {
   }
 }
 let miniAcc = 0
+let adaptiveAcc = 0
+let adaptiveSamples = 0
+let adaptiveScale = 1
+let frameMeasureStart = performance.now()
+let frameCount = 0
+let shadowMapDirty = true
+
+function applyAdaptiveResolution(now) {
+  frameCount += 1
+  const elapsedMs = now - frameMeasureStart
+  if (elapsedMs < 1500) return
+
+  const fps = frameCount * 1000 / elapsedMs
+  adaptiveSamples += 1
+  frameCount = 0
+  frameMeasureStart = now
+
+  if (adaptiveSamples >= 2 && fps < 28) {
+    const nextScale = fps < 18 ? 0.65 : 0.78
+    if (nextScale !== adaptiveScale) {
+      adaptiveScale = nextScale
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5) * adaptiveScale)
+      renderer.setSize(window.innerWidth, window.innerHeight)
+      shadowMapDirty = true
+    }
+  } else if (fps >= 50 && adaptiveScale < 1) {
+    adaptiveScale = 1
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
+    renderer.setSize(window.innerWidth, window.innerHeight)
+    shadowMapDirty = true
+  }
+}
+
 function drawMinimapIfNeeded(dt) {
   miniAcc += dt
   if (miniAcc > 0.16) {
