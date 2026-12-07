@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101510" />
+  <title>Little Big Biz — Build your empire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="Little Big Biz home"><span class="brand-mark">lb<span>+</span></span><span class="brand-name">little big<span>biz</span></span></a>
+      <div class="side-label">YOUR WORLD</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span> Overview <span class="nav-dot"></span></button>
+        <button class="nav-link" data-view="hustles"><span class="nav-icon">↗</span> Side hustles</button>
+        <button class="nav-link" data-view="businesses"><span class="nav-icon">▦</span> Businesses <span class="nav-count" id="business-count">0</span></button>
+      </nav>
+      <div class="side-bottom">
+        <div class="city-card"><div class="city-sky"><span class="sun"></span><span class="cloud cloud-one"></span><span class="cloud cloud-two"></span><span class="cityline"></span></div><div class="city-copy"><span class="eyebrow">YOUR NEIGHBORHOOD</span><strong>Maplewood</strong><span>Small town. Big plans.</span></div></div>
+        <button class="reset-link" id="reset-button">↻ &nbsp;Start a new save</button>
+        <div class="version">A LITTLE GAME ABOUT GROWING UP</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>YOUR EMPIRE</span><span class="crumb-slash">/</span><strong id="top-context">OVERVIEW</strong></div>
+        <div class="top-right"><span class="day-pill"><span class="day-sun">☀</span> DAY <b id="day-count">01</b></span><button class="avatar" title="Your profile">J</button></div>
+      </header>
+
+      <section class="view active" id="overview-view">
+        <div class="welcome-row"><div><div class="eyebrow intro-eyebrow">MONDAY MORNING, MAPLEWOOD</div><h1>Your big little<br><em>empire starts here.</em></h1><p class="lede">Make a little money. Put it to work. See where it takes you.</p></div><div class="doodle-note"><span class="note-spark">✳</span><span>Every big thing<br>starts somewhere.</span><span class="note-arrow">↙</span></div></div>
+
+        <div class="stats-grid">
+          <article class="stat-card money-card"><div class="stat-top"><span class="stat-label">IN YOUR POCKET</span><span class="stat-symbol">$</span></div><div class="stat-value" id="cash-value">$0</div><div class="stat-foot"><span class="status-pip"></span><span>Ready for your next move</span></div><div class="money-decoration">$</div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">PASSIVE INCOME</span><span class="stat-icon green-icon">↗</span></div><div class="stat-value" id="income-value">$0<span class="value-unit">/sec</span></div><div class="stat-foot" id="income-foot">Your money is waiting to work</div><div class="mini-chart"><i style="height:24%"></i><i style="height:39%"></i><i style="height:31%"></i><i style="height:53%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:63%"></i><i style="height:90%"></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">YOUR BUSINESSES</span><span class="stat-icon">▦</span></div><div class="stat-value" id="business-value">0</div><div class="stat-foot" id="business-foot">The first one is yours to start</div><div class="stat-orbit">✳</div></article>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">THE NEXT STEP</div><h2>Make your first move</h2></div><button class="text-link" data-goto="hustles">All ways to earn <span>↗</span></button></div>
+        <div class="starter-grid" id="starter-grid"></div>
+        <div class="lower-grid">
+          <section class="panel goal-panel"><div class="panel-heading"><div><div class="eyebrow">A LITTLE SOMETHING TO AIM FOR</div><h3 id="goal-title">Your first $100</h3></div><span class="goal-icon">◎</span></div><div class="goal-track"><div class="goal-fill" id="goal-fill"></div></div><div class="goal-meta"><span id="goal-progress">$0 of $100</span><span id="goal-percent">0%</span></div><p class="goal-hint" id="goal-hint">Every delivery counts. Keep at it!</p></section>
+          <section class="panel tip-panel"><div class="tip-sun">✳</div><div class="eyebrow">A NOTE FROM THE NEIGHBORHOOD</div><p id="tip-text">“A little hustle goes a long way. Start with what you have.”</p><span class="tip-byline">— MRS. ALVAREZ, YOUR NEIGHBOR</span></section>
+        </div>
+      </section>
+
+      <section class="view" id="hustles-view">
+        <div class="page-intro"><div class="eyebrow">MAKE IT HAPPEN</div><h1>Put in the work.<br><em>Get paid.</em></h1><p class="lede">A few ways to get your first dollars rolling. The harder the hustle, the bigger the payout.</p></div>
+        <div class="energy-panel"><div class="energy-left"><span class="energy-icon">ϟ</span><div><strong>Your energy</strong><span>Recharges over time. Use it wisely.</span></div></div><div class="energy-meter"><div class="energy-numbers"><span id="energy-label">10 / 10</span><span class="energy-regen">+1 every 5 sec</span></div><div class="energy-track" id="energy-track"></div></div></div>
+        <div class="hustle-list" id="hustle-list"></div>
+        <div class="earn-note"><span>✳</span><div><strong>Good things take time.</strong><p>Energy comes back on its own. Your businesses keep earning even while you're away.</p></div></div>
+      </section>
+
+      <section class="view" id="businesses-view">
+        <div class="page-intro business-intro"><div><div class="eyebrow">MAKE YOUR MONEY WORK FOR YOU</div><h1>Dream it.<br><em>Build it.</em></h1><p class="lede">Turn your hard-earned cash into something that earns while you sleep.</p></div><div class="biz-total"><span>PASSIVE INCOME</span><strong id="biz-income-total">$0<span>/sec</span></strong><small>and growing ✳</small></div></div>
+        <div class="business-section-head"><div><div class="eyebrow">YOUR CORNER OF MAPLEWOOD</div><h2>Pick your next big thing</h2></div><span class="available-label"><i></i> OPEN FOR BUSINESS</span></div>
+        <div class="business-grid" id="business-grid"></div>
+        <div class="owned-section" id="owned-section"><div class="business-section-head"><div><div class="eyebrow">LOOK AT YOU GO</div><h2>Your little empire</h2></div><span id="owned-summary" class="owned-summary">0 businesses</span></div><div id="owned-grid" class="owned-grid"></div></div>
+      </section>
+      <footer class="footer"><span>MADE OF SMALL STEPS & BIG DREAMS</span><span>MAPLEWOOD, EST. TODAY <b>✳</b></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modal-backdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="modal-close" aria-label="Close">×</button><div class="modal-art" id="modal-art">✳</div><div class="eyebrow">A NEW CHAPTER</div><h2 id="modal-title">You did it!</h2><p id="modal-copy"></p><button id="modal-action" class="primary-button">Let's go <span>→</span></button></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
